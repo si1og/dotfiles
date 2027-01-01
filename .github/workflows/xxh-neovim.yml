@@ -93,7 +93,7 @@ jobs:
           PATH="$payload/bin:$PATH" git ls-remote https://github.com/folke/lazy.nvim.git HEAD
 
           mkdir -p "$payload/config/nvim"
-          git archive HEAD:nvim/.config/nvim | tar -x -C "$payload/config/nvim"
+          git -C "$GITHUB_WORKSPACE" archive HEAD:nvim/.config/nvim | tar -x -C "$payload/config/nvim"
           git -C "$payload/config/nvim" init
           git -C "$payload/config/nvim" config user.name "xxh build"
           git -C "$payload/config/nvim" config user.email "xxh-build@localhost"
