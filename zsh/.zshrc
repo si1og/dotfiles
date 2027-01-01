@@ -1,3 +1,4 @@
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 export PATH="/opt/homebrew/opt/qt@6/bin:$PATH"
 [ -f "/Users/ilyasemenov/.ghcup/env" ] && source "/Users/ilyasemenov/.ghcup/env"
 export PATH="$HOME/.ghcup/bin:$PATH"
@@ -16,7 +17,6 @@ fi
 # Initialize zsh's completion system before third-party completions
 autoload -Uz compinit
 compinit
-
 
 export NVM_DIR="$HOME/.nvm"
   [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
