@@ -11,7 +11,7 @@ stored under the remote xxh home and leaves the system Vim untouched.
 ## Installation
 
 ```sh
-git clone https://github.com/si1og/xxh-config.git ~/.config/xxh
+~/dotfiles/link.sh xxh
 sh ~/.config/xxh/install.sh
 xxh my-server
 ```

@@ -1,0 +1,24 @@
+# Ported from the active Zed theme "Rust & Brown" by LukianovII.
+background = #1a1612
+foreground = #fffbf5
+cursor-color = #ff8860
+cursor-text = #1a1612
+selection-background = #4a3f35
+selection-foreground = #fffbf5
+
+palette = 0=#0f0d0a
+palette = 1=#ff9090
+palette = 2=#b8e0a8
+palette = 3=#ffe8b8
+palette = 4=#a8c8e8
+palette = 5=#ffa8d0
+palette = 6=#a8e0d0
+palette = 7=#fffbf5
+palette = 8=#5a4d42
+palette = 9=#ffb0a0
+palette = 10=#c8f0b8
+palette = 11=#fff8d8
+palette = 12=#c8e0ff
+palette = 13=#ffc8e0
+palette = 14=#c8f0e0
+palette = 15=#ffffff

@@ -1,0 +1,122 @@
+# Warp-inspired two-line prompt, matched to the Rust & Brown terminal palette.
+add_newline = true
+command_timeout = 1000
+scan_timeout = 30
+
+format = """
+[╭─](fg:#5a4d42)$os$username$hostname$directory$git_branch$git_status$fill$cmd_duration$status
+[╰─](fg:#5a4d42)$character"""
+
+right_format = ""
+
+palette = "rust_brown"
+
+[palettes.rust_brown]
+accent = "#ff8860"
+foreground = "#fffbf5"
+muted = "#5a4d42"
+red = "#ff9090"
+green = "#b8e0a8"
+yellow = "#ffe8b8"
+blue = "#a8c8e8"
+magenta = "#ffa8d0"
+cyan = "#a8e0d0"
+
+[os]
+disabled = true
+style = "bold accent"
+format = "[$symbol]($style)"
+
+[os.symbols]
+Macos = "\uf179 "
+
+[username]
+show_always = false
+style_user = "bold foreground"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = true
+style = "bold yellow"
+format = "[@$hostname ]($style)"
+
+[directory]
+style = "bold blue"
+read_only = " "
+read_only_style = "red"
+truncation_length = 4
+truncate_to_repo = false
+fish_style_pwd_dir_length = 0
+format = "[ $path]($style)[$read_only]($read_only_style) "
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Developer" = "󰲋 "
+"Projects" = "󰲋 "
+
+[git_branch]
+symbol = " "
+style = "bold magenta"
+format = "on [$symbol$branch(:$remote_branch)]($style) "
+
+[git_status]
+style = "bold yellow"
+format = "([$all_status$ahead_behind]($style) )"
+conflicted = "=${count}"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "*${count}"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+[fill]
+symbol = " "
+
+[cmd_duration]
+min_time = 1500
+show_milliseconds = false
+style = "muted"
+format = "[took $duration]($style) "
+
+[status]
+disabled = false
+pipestatus = true
+pipestatus_separator = "|"
+style = "bold red"
+format = "[$symbol$status]($style) "
+
+[character]
+success_symbol = "[❯](bold accent)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+
+[python]
+symbol = " "
+style = "yellow"
+format = "via [$symbol$pyenv_prefix($version)( \\($virtualenv\\))]($style) "
+
+[nodejs]
+symbol = " "
+style = "green"
+format = "via [$symbol($version)]($style) "
+
+[golang]
+symbol = " "
+style = "cyan"
+format = "via [$symbol($version)]($style) "
+
+[rust]
+symbol = " "
+style = "accent"
+format = "via [$symbol($version)]($style) "
+
+[docker_context]
+symbol = " "
+style = "blue"
+format = "via [$symbol$context]($style) "
+
