@@ -44,7 +44,7 @@ The required tools are Neovim 0.13 or newer, Git and
 
 ```sh
 cd ~/dotfiles
-./link.sh nvim
+just link nvim
 nvim
 ```
 
@@ -82,7 +82,8 @@ to be installed on the server.
 Install the tracked xxh configuration once:
 
 ```sh
-~/dotfiles/link.sh xxh
+cd ~/dotfiles
+just link xxh
 sh ~/.config/xxh/install.sh
 ```
 

@@ -11,7 +11,8 @@ stored under the remote xxh home and leaves the system Vim untouched.
 ## Installation
 
 ```sh
-~/dotfiles/link.sh xxh
+cd ~/dotfiles
+just link xxh
 sh ~/.config/xxh/install.sh
 xxh my-server
 ```
