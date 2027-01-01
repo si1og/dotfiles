@@ -5,11 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/xxh-neovim.yml"
-      - "haskell/**"
-      - "lua/**"
-      - "init.lua"
-      - "lazy-lock.json"
-      - "scripts/xxh/**"
+      - "nvim/.config/nvim/**"
   workflow_dispatch:
 
 permissions:
@@ -51,11 +47,11 @@ jobs:
         with:
           path: |
             ~/.stack
-            haskell/.stack-work
-          key: ${{ runner.os }}-${{ matrix.arch }}-stack-${{ hashFiles('haskell/stack.yaml', 'haskell/nvim-config-hs.cabal') }}
+            nvim/.config/nvim/haskell/.stack-work
+          key: ${{ runner.os }}-${{ matrix.arch }}-stack-${{ hashFiles('nvim/.config/nvim/haskell/stack.yaml', 'nvim/.config/nvim/haskell/nvim-config-hs.cabal') }}
 
       - name: Build and test Haskell provider
-        working-directory: haskell
+        working-directory: nvim/.config/nvim/haskell
         run: |
           mkdir -p ../dist/provider
           stack --no-terminal test
@@ -65,6 +61,7 @@ jobs:
           ldd ../dist/provider/nvim-config-hs
 
       - name: Assemble portable payload
+        working-directory: nvim/.config/nvim
         run: |
           payload="$RUNNER_TEMP/xxh-neovim"
           mkdir -p "$payload/bin" "$payload/config" "$payload/lib" "$payload/opt/git/bin" "$payload/opt/git/libexec/git-core" "$payload/opt/git/lib" "$payload/opt/git/share/git-core/templates"
@@ -96,7 +93,7 @@ jobs:
           PATH="$payload/bin:$PATH" git ls-remote https://github.com/folke/lazy.nvim.git HEAD
 
           mkdir -p "$payload/config/nvim"
-          git archive HEAD | tar -x -C "$payload/config/nvim"
+          git archive HEAD:nvim/.config/nvim | tar -x -C "$payload/config/nvim"
           git -C "$payload/config/nvim" init
           git -C "$payload/config/nvim" config user.name "xxh build"
           git -C "$payload/config/nvim" config user.email "xxh-build@localhost"
@@ -110,7 +107,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: xxh-neovim-linux-${{ matrix.arch }}
-          path: xxh-neovim-linux-${{ matrix.arch }}.tar.gz
+          path: nvim/.config/nvim/xxh-neovim-linux-${{ matrix.arch }}.tar.gz
           if-no-files-found: error
 
   publish:
