@@ -1,4 +1,5 @@
 vim.keymap.set("i", "jj", "<Esc>")
+vim.opt.shell = "zsh"
 vim.opt.number = true
 vim.opt.cursorline = true
 vim.opt.relativenumber = true
