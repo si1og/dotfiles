@@ -38,7 +38,15 @@ conflicts=0
 for mode in check install; do
   for package in "$@"; do
     case "$package" in
-      nvim|xxh) link ".config/$package" ;;
+      nvim)
+        for item in .gitignore .stylua.toml README.md haskell init.lua lsp lua scripts lazy-lock.json; do
+          if [ "$item" = lazy-lock.json ] && [ ! -e "$root/nvim/.config/nvim/$item" ]; then
+            continue
+          fi
+          link ".config/nvim/$item"
+        done
+        ;;
+      xxh) link .config/xxh ;;
       zsh)
         link .zprofile
         link .zshrc

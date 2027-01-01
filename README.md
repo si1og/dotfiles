@@ -21,7 +21,7 @@ and `just link`.
 
 | Package | Linked paths under home |
 | --- | --- |
-| [nvim](nvim/.config/nvim/README.md) | `.config/nvim` |
+| [nvim](nvim/.config/nvim/README.md) | Files and subdirectories inside `.config/nvim/` |
 | [xxh](xxh/.config/xxh/README.md) | `.config/xxh` |
 | zsh | `.zprofile`, `.zshrc` |
 | fish | `.config/fish/config.fish` |
