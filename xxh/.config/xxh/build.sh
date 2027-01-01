@@ -27,7 +27,7 @@ mkdir -p "$build_dir"
 
 for arch in x86_64 aarch64; do
   asset="xxh-neovim-linux-$arch.tar.gz"
-  url="https://github.com/si1og/neovim-config/releases/download/xxh-latest/$asset"
+  url="https://github.com/si1og/dotfiles/releases/download/xxh-latest/$asset"
   mkdir -p "$build_dir/$arch"
 
   if [[ "$quiet" -eq 0 ]]; then
