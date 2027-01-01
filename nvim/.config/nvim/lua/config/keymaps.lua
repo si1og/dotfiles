@@ -149,9 +149,3 @@ end, { desc = "Clear multicursors or move to the right split" })
 
 -- Add empty lines
 vim.keymap.set("n", "<leader>o", "o<Esc>")
-
--- Zed-compatible terminal
-vim.keymap.set("n", "<leader>t", "<cmd>botright 15split | terminal<CR>", {
-  desc = "Open terminal",
-  nowait = true,
-})
