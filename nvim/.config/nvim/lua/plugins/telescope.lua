@@ -3,7 +3,7 @@ return {
     "nvim-telescope/telescope.nvim",
     tag = "v0.2.0",
     cmd = "Telescope",
-    keys = { "<leader>ff", "<leader>fg", "<leader>/", "<leader>fb", "<leader>fe", "<leader>fh", "<leader>p", "<leader>ft" },
+    keys = { "<leader>ff", "<leader>fg", "<leader>/", "<leader>fb", "<leader>fr", "<leader>fe", "<leader>fh", "<leader>p", "<leader>ft" },
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-telescope/telescope-ui-select.nvim",
@@ -82,22 +82,36 @@ return {
           file_ignore_patterns = vim.fn.NvimConfigBinaryFilePatterns(),
         }))
       end, { desc = "Telescope find files" })
+
       vim.keymap.set("n", "<leader>fg", function()
         builtin.live_grep(project_search_opts())
       end, { desc = "Telescope live grep" })
+
       vim.keymap.set("n", "<leader>/", function()
         builtin.live_grep(project_search_opts())
       end, { desc = "Search project" })
+
       vim.keymap.set("n", "<leader>fb", function()
         builtin.buffers(require("telescope.themes").get_dropdown({
           initial_mode = "normal",
           previewer = false,
+          sort_mru = true,
+          sort_lastused = true,
+          ignore_current_buffer = true,
           layout_config = modal_layout.config(),
         }))
       end, { desc = "Search open buffers" })
+
+      vim.keymap.set("n", "<leader>fr", function()
+        builtin.oldfiles(project_search_opts({
+          only_cwd = true,
+        }))
+      end, { desc = "Recent files" })
+
       vim.keymap.set("n", "<leader>fe", function()
         telescope.extensions.file_browser.file_browser()
       end, { desc = "Browse files" })
+
       vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
       vim.keymap.set("n", "<leader>p", builtin.commands, { desc = "Command palette" })
       vim.keymap.set("n", "<leader>ft", function()
