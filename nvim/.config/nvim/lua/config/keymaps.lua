@@ -42,6 +42,9 @@ end, { desc = "Quit without saving session", nowait = true })
 
 vim.keymap.set("n", "<leader>E", vim.cmd.Ex, { desc = "Open netrw" })
 vim.keymap.set("n", "<leader>ee", "<cmd>Neotree toggle<CR>", { desc = "Explorer" })
+vim.keymap.set("n", "<leader>ef", function()
+  vim.cmd(vim.bo.filetype == "neo-tree" and "wincmd p" or "Neotree focus")
+end, { desc = "Explorer: toggle focus" })
 vim.keymap.set("n", "<leader>er", "<cmd>Neotree reveal<CR>", { desc = "Explorer: reveal current file" })
 
 vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
